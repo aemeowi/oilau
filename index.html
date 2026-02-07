@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Oilau — English Team Game</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1 class="logo">Oilau</h1>
+  <p class="subtitle">Real-time English Team Competition ✨</p>
+</header>
+
+<main class="wrap">
+
+  <!-- AUTH -->
+  <section class="card" id="authSection">
+    <h2>Sign Up / Log In</h2>
+
+    <input id="email" placeholder="Email">
+    <input id="password" type="password" placeholder="Password">
+
+    <div class="row">
+      <button class="btn primary" id="signupBtn">Sign Up</button>
+      <button class="btn gold" id="loginBtn">Log In</button>
+    </div>
+
+    <p id="authStatus"></p>
+  </section>
+
+  <!-- ROOM -->
+  <section class="card hidden" id="roomSection">
+    <h2>Rooms</h2>
+
+    <button class="btn primary" id="createRoomBtn">
+      Create Room (Teacher)
+    </button>
+
+    <input id="roomCodeInput" placeholder="Enter room code">
+    <button class="btn gold" id="joinRoomBtn">Join Room</button>
+
+    <p class="codeBox">
+      Room Code: <span id="roomCodeDisplay">---</span>
+    </p>
+
+    <label>English Level</label>
+    <select id="levelSelect">
+      <option value="A2">A2</option>
+      <option value="B1">B1</option>
+      <option value="B2">B2</option>
+      <option value="C1">C1</option>
+    </select>
+
+    <label>Choose Team</label>
+    <select id="teamSelect">
+      <option value="Solo">Solo Player</option>
+      <option value="Lavender">Team Lavender</option>
+      <option value="GoldRose">Team Gold Rose</option>
+      <option value="Pearl">Team Pearl</option>
+    </select>
+
+    <button class="btn primary" id="enterLobbyBtn">
+      Enter Lobby
+    </button>
+  </section>
+
+  <!-- LOBBY -->
+  <section class="card hidden" id="lobbySection">
+    <h2>Lobby</h2>
+
+    <p><b>Round:</b> <span id="roundNumber">1</span></p>
+    <p><b>Timer:</b> <span id="timer">30</span>s</p>
+
+    <button class="btn primary" id="startGameBtn">
+      Start Round (Teacher)
+    </button>
+
+    <h3>Task</h3>
+    <p id="taskText">Waiting for teacher...</p>
+
+    <div id="answers"></div>
+
+    <p><b>Your Score:</b> <span id="score">0</span></p>
+
+    <hr>
+
+    <h3>Live Leaderboard</h3>
+    <div id="leaderboard"></div>
+
+    <hr>
+
+    <h3>Room Chat</h3>
+    <div class="chat" id="chatBox"></div>
+    <input id="chatInput" placeholder="English only...">
+    <button class="btn gold" id="sendChatBtn">Send</button>
+  </section>
+
+  <!-- TEACHER DASHBOARD -->
+  <section class="card hidden" id="teacherSection">
+    <h2>Teacher Analytics</h2>
+    <div id="teacherPlayers"></div>
+  </section>
+
+</main>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
+
